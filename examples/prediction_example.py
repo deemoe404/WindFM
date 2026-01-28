@@ -47,7 +47,7 @@ tokenizer = WindFMTokenizer.from_pretrained("NeoQuasar/WindFM-Tokenizer")
 model = WindFM.from_pretrained("NeoQuasar/WindFM")
 
 # 2. Instantiate Predictor
-predictor = WindFMPredictor(model, tokenizer, device="cuda:0", max_context=512, clip=5)
+predictor = WindFMPredictor(model, tokenizer, device="mps", max_context=512, clip=5)
 
 # 3. Prepare Data
 df = pd.read_csv("./data/121522.csv")
@@ -68,7 +68,7 @@ pred_df = predictor.predict(
     pred_len=pred_len,
     T=1.0,
     top_p=1.0,
-    sample_count=100,
+    sample_count=10, #100
     verbose=True
 )
 
